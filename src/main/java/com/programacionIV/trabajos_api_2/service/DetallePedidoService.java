@@ -7,6 +7,10 @@ import com.programacionIV.trabajos_api_2.entity.Producto;
 import com.programacionIV.trabajos_api_2.repository.DetallePedidoRepository;
 import com.programacionIV.trabajos_api_2.repository.PedidoRepository;
 import com.programacionIV.trabajos_api_2.repository.ProductoRepository;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Service;
 
 @Service
@@ -41,4 +45,17 @@ public class DetallePedidoService {
 
         return new DetallePedidoResponseDTO(guardado.getId(), producto.getNombre(), guardado.getCantidad(), guardado.getSubtotal());
     }
+
+    public List<DetallePedidoResponseDTO> listarDetallesPorPedido(Long pedidoId) {
+    return detallePedidoRepository.findByPedidoId(pedidoId)
+            .stream()
+            .map(d -> new DetallePedidoResponseDTO(
+                    d.getId(),
+                    d.getProducto().getNombre(),
+                    d.getCantidad(),
+                    d.getSubtotal()
+            ))
+            .collect(Collectors.toList());
+}
+
 }
